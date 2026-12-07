@@ -6,6 +6,22 @@ Proxy local sem dependências externas de Python. Feito para o **Xiaomi MiMo Cod
 **Versão 0.3.0:** teste contrabalançado [de tokens reais da Xiaomi](EVIDENCIAS.md), [histórico de versões](CHANGELOG.md) e [processo de releases](VERSIONAMENTO.md).
 O projeto não é afiliado à Xiaomi.
 
+## Benchmark real na API Xiaomi
+
+Em um benchmark controlado com `mimo-v2.6-pro`, o RAG reduziu em **83,8% os tokens de entrada** frente ao envio direto. A API da Xiaomi retornou as contagens no campo `usage`.
+
+| Modo | Tokens de entrada | Tokens totais | Redução de entrada vs. direto |
+| --- | ---: | ---: | ---: |
+| Direto | 11.997 | 12.016 | — |
+| Só proxy | 3.885 | 3.904 | 67,6% |
+| RAG + proxy | 1.947 | 1.966 | **83,8%** |
+
+**Metodologia:** seis casos sintéticos, três modos para cada caso e 18 chamadas reais no total, sem streaming. A ordem dos três modos foi contrabalançada pelas seis permutações possíveis. As **18 respostas foram exatas**; a saída somou 19 tokens em cada modo e o provedor reportou zero tokens de entrada servidos por cache. O RAG enviou trechos recuperados localmente; não mediu turnos extras nem a seleção automática da ferramenta pela CLI.
+
+O RAG poupou **10.050 tokens de entrada** frente ao direto, **49,9%** frente ao proxy sozinho e **83,6%** no total de entrada e saída frente ao direto. São resultados deste benchmark, não uma projeção de créditos, preço ou ganho em qualquer projeto real. O teste de bytes com inferência simulada abaixo é separado.
+
+Para reproduzir, use `mimorag provar --live --confirm-paid` com o plano e o modelo da sua conta, como no começo rápido. O teste pode consumir até 18 chamadas de inferência.
+
 ### Começo rápido
 
 1. Instale Node.js 18+, Python 3.10+ e Xiaomi MiMo Code.
