@@ -1,7 +1,17 @@
-# MiMo RAG Proxy v2
+# mimorag
 
 **Novo:** [Arquitetura e uso do RAG antes da leitura](ARQUITETURA.md). Use `-ProjetoRag` para ativar a busca MCP no projeto. `RESULTADOS-RAG-V2.json` compara as três rotas com a CLI oficial.
 Proxy local sem dependências externas de Python. Feito para o **Xiaomi MiMo Code** (não CUDA, não precisa de GPU). É um redutor conservador de contexto: não tenta comprimir tudo.
+
+**Versão 0.3.0:** teste contrabalançado [de tokens reais da Xiaomi](EVIDENCIAS.md), [histórico de versões](CHANGELOG.md) e [processo de releases](VERSIONAMENTO.md).
+O projeto não é afiliado à Xiaomi.
+
+### Começo rápido
+
+1. Instale Node.js 18+, Python 3.10+ e Xiaomi MiMo Code.
+2. Instale o pacote `.tgz` com npm na seção abaixo.
+3. Na raiz do projeto Git, rode `mimorag start --repo . --plan token-sgp --model mimo-v2.6-pro`. Troque o plano pela região do seu painel. Para API avulsa use `--plan api`.
+4. Para auditar os tokens recebidos da Xiaomi, rode `mimorag provar --live --confirm-paid --plan token-sgp --model mimo-v2.6-pro --output RESULTADO-XIAOMI.json`. Usa até **18 chamadas reais** (6 casos × 3 modos), com chave digitada no terminal ou em variável local segura. Para simulação sem credencial, rode apenas `mimorag provar`.
 
 ## Correção 0.2.1 para Windows
 
@@ -13,10 +23,10 @@ Proxy local sem dependências externas de Python. Feito para o **Xiaomi MiMo Cod
 ## Instalar e chamar com mimorag
 
 Pacote npm local. Requisitos: Node.js 18+, Python 3.10+ e Xiaomi MiMo Code.
-O arquivo `mimorag-0.2.1.tgz` é o pacote instalável (não extraia o tarball).
+O arquivo `mimorag-0.3.0.tgz` é o pacote instalável (não extraia o tarball).
 
 ```powershell
-npm install -g .\mimorag-0.2.1.tgz
+npm install -g .\mimorag-0.3.0.tgz
 mimorag --version
 mimorag teste-local
 ```
@@ -24,7 +34,7 @@ mimorag teste-local
 Sem instalar globalmente, com o tarball na pasta atual:
 
 ```powershell
-npx --package .\mimorag-0.2.1.tgz -- mimorag --help
+npx --package .\mimorag-0.3.0.tgz -- mimorag --help
 ```
 
 Depois da instalação, no diretório do projeto:

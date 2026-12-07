@@ -15,6 +15,7 @@ function usage() {
   mimorag start --model mimo-v2.6-pro --mode observe
   mimorag start --repo . --plan token-sgp --model mimo-v2.6-pro --session ses_ID
   mimorag testar --model mimo-v2.6-pro --plan api
+  mimorag provar [--live --confirm-paid --plan token-sgp --model mimo-v2.6-pro]
   mimorag teste-local
   mimorag testar-cli --binary CAMINHO_DO_MIMO
   mimorag rag --db INDEX.sqlite index .
@@ -55,14 +56,15 @@ if (!action || action === '--help' || action === '-h') {
   usage();
 } else if (action === '--version' || action === '-v') {
   console.log(version);
-} else if (['start','testar','teste-local','testar-cli','rag'].includes(action)) {
+} else if (['start','testar','teste-local','testar-cli','rag','provar'].includes(action)) {
   const [py,opts] = findPython();
   let code = 0;
   if (action === 'start' || action === 'testar') code=run(py,opts,'launch.py',[action,...args]);
+  if (action === 'provar') code=run(py,opts,'benchmark_proof.py',args);
   if (action === 'rag') code=run(py,opts,'repo_rag.py',args);
   if (action === 'testar-cli') code=run(py,opts,'bench_rag_mimocode.py',args);
   if (action === 'teste-local') {
-    for (const f of ['test_context.py','test_rag_v2.py','test_launch.py','bench.py']) {
+    for (const f of ['test_context.py','test_rag_v2.py','test_launch.py','test_benchmark_proof.py','bench.py','benchmark_proof.py']) {
       code=run(py,opts,f,[]);
       if (code!==0) break;
     }
