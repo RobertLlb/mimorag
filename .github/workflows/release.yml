@@ -39,4 +39,9 @@ jobs:
       - name: Cria release no GitHub
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" mimorag-*.tgz SHA256SUMS.txt --verify-tag --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "A release já foi publicada; mantendo os artefatos existentes."
+          else
+            gh release create "$GITHUB_REF_NAME" mimorag-*.tgz SHA256SUMS.txt --verify-tag --generate-notes
+          fi
