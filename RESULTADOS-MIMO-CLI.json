@@ -1,0 +1,24 @@
+{
+  "teste": "CLI Xiaomi MiMo Code real; API de inferência simulada localmente",
+  "resposta_preservada": "11",
+  "resultados": [
+    {
+      "modo": "off",
+      "chamadas": 4,
+      "bytes_ultima": 51174,
+      "bytes_total": 123980,
+      "lex_ultima": 12545,
+      "lex_total": 30286
+    },
+    {
+      "modo": "on",
+      "chamadas": 4,
+      "bytes_ultima": 22230,
+      "bytes_total": 95018,
+      "lex_ultima": 5514,
+      "lex_total": 23255
+    }
+  ],
+  "reducao_bytes_ultima_pct": 56.56,
+  "reducao_bytes_total_pct": 23.36
+}

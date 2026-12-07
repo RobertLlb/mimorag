@@ -1,0 +1,15 @@
+{
+  "name": "mimorag",
+  "version": "0.2.1",
+  "description": "Proxy local e busca RAG para Xiaomi MiMo Code",
+  "bin": {"mimorag": "bin/mimorag.cjs"},
+  "engines": {"node": ">=18"},
+  "license": "UNLICENSED",
+  "files": [
+    "bin/", "*.py", "*.ps1", "README.md", "ARQUITETURA.md", "INSTRUCOES-RAG.md",
+    "RESULTADOS-*.json"
+  ],
+  "scripts": {
+    "test": "node bin/mimorag.cjs teste-local"
+  }
+}

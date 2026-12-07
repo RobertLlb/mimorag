@@ -1,0 +1,44 @@
+{
+  "teste": "proxy HTTP + upstream simulado local; nenhuma API paga",
+  "casos": {
+    "godot": {
+      "formato": "JSON",
+      "resposta_calculada_no_simulador": "11",
+      "bytes_sem": 28093,
+      "bytes_com": 1913,
+      "unidades_lexicais_sem": 6801,
+      "unidades_lexicais_com": 631,
+      "reducao_bytes_pct": 93.19,
+      "reducao_lexical_pct": 90.72
+    },
+    "python": {
+      "formato": "SSE",
+      "resposta_calculada_no_simulador": "3000",
+      "bytes_sem": 28136,
+      "bytes_com": 1956,
+      "unidades_lexicais_sem": 6813,
+      "unidades_lexicais_com": 643,
+      "reducao_bytes_pct": 93.05,
+      "reducao_lexical_pct": 90.56
+    },
+    "typescript": {
+      "formato": "JSON",
+      "resposta_calculada_no_simulador": "25",
+      "bytes_sem": 28091,
+      "bytes_com": 1911,
+      "unidades_lexicais_sem": 6801,
+      "unidades_lexicais_com": 631,
+      "reducao_bytes_pct": 93.2,
+      "reducao_lexical_pct": 90.72
+    }
+  },
+  "protecoes": [
+    "resposta integral solicitada",
+    "busca sem evidência",
+    "bash intacto",
+    "traceback intacto",
+    "token local obrigatório",
+    "modo observe não modifica o tráfego",
+    "identificadores e tools preservados"
+  ]
+}

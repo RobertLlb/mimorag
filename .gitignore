@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.sqlite*
+*.db
+*.tgz
+metrics*.jsonl
+ABC*.json
+AB-*.json
+RESULTADO-XIAOMI*.json
